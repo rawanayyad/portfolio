@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { contact, me } from "@/lib/data";
+import { contact, me, words, type Lang } from "@/lib/data";
 
 function Window({ src, alt }: { src: string; alt: string }) {
   return (
@@ -11,27 +11,27 @@ function Window({ src, alt }: { src: string; alt: string }) {
 
 // While you scroll, the hero stays in its place, the small window turns
 // around and the two windows change sides. See "Hero motion" in globals.css
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
   return (
     <div className="hero-track">
       <section className="hero">
         <div>
-          <p className="role">{me.role}</p>
+          <p className="role">{me.role[lang]}</p>
           <h1>
-            {me.title} <span>{me.titleOnColor}.</span>
+            {me.title[lang]} <span>{me.titleOnColor[lang]}</span>
           </h1>
-          <p className="intro">{me.intro}</p>
+          <p className="intro">{me.intro[lang]}</p>
           <div className="buttons">
             <a href="#work" className="button">
-              See my work
+              {words.seeWork[lang]}
             </a>
             {contact.cv ? (
               <a href={contact.cv} download className="button outline">
-                Download my CV
+                {words.cv[lang]}
               </a>
             ) : (
               <a href={contact.github} className="button outline">
-                My GitHub
+                {words.github[lang]}
               </a>
             )}
           </div>

@@ -15,6 +15,6 @@ Then open http://localhost:3000
 
 ## Update it
 
-- `lib/data.ts`: all the text, projects, journey steps, skills and links
+- `lib/data.ts`: all the text in English and Arabic, projects, journey steps, skills and links
 - `public/projects`: the pictures of the projects, 1440 x 900
 - `app/themes.css`: the colors

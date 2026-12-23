@@ -1,13 +1,13 @@
-import { contact } from "@/lib/data";
+import { contact, type Lang } from "@/lib/data";
 
-export default function Contact() {
+export default function Contact({ lang }: { lang: Lang }) {
   return (
     <section id="contact" className="contact">
-      <h2>{contact.title}</h2>
-      <p>{contact.text}</p>
+      <h2>{contact.title[lang]}</h2>
+      <p>{contact.text[lang]}</p>
       <div className="buttons">
         <a href={`mailto:${contact.email}`} className="button">
-          Send me an email
+          {contact.emailButton[lang]}
         </a>
         {contact.whatsapp && (
           <a
@@ -16,7 +16,7 @@ export default function Contact() {
             rel="noreferrer"
             className="button outline"
           >
-            Message me on WhatsApp
+            {contact.whatsappButton[lang]}
           </a>
         )}
       </div>

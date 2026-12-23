@@ -1,27 +1,27 @@
-import { journey } from "@/lib/data";
+import { journey, words, type Lang } from "@/lib/data";
 
 const colors = ["a", "b", "c"];
 
-export default function Journey() {
+export default function Journey({ lang }: { lang: Lang }) {
   return (
     <section id="journey">
-      <h2>Journey</h2>
-      <p className="subtitle">What I learned, and what I built with it.</p>
+      <h2>{words.journey[lang]}</h2>
+      <p className="subtitle">{words.journeyText[lang]}</p>
       <ol className="steps">
         {journey.map((step, index) => (
-          <li key={step.title} className={`step color-${colors[index % 3]} ${step.status ?? ""}`}>
-            <p className="date">{step.date}</p>
+          <li key={step.title.en} className={`step color-${colors[index % 3]} ${step.status ?? ""}`}>
+            <p className="date">{step.date[lang]}</p>
             <span className="number" aria-hidden>
               {index + 1}
             </span>
             <div className="step-text">
               <h3>
-                {step.title} {step.status === "now" && <em>Now</em>}
+                {step.title[lang]} {step.status === "now" && <em>{words.now[lang]}</em>}
               </h3>
-              <p>{step.text}</p>
+              <p>{step.text[lang]}</p>
               {step.built && (
                 <p>
-                  Built: <strong>{step.built}</strong>
+                  {words.built[lang]} <strong>{step.built[lang]}</strong>
                 </p>
               )}
             </div>
