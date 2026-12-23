@@ -1,0 +1,12 @@
+/* The three colors of the site: burgundy, orange and pink.
+   The "dark" ones are the same colors, dark enough to read as text.
+   To change the colors of the whole site, change them here. */
+
+:root {
+  --a: #8a2457;
+  --a-dark: #8a2457;
+  --b: #fd7e14;
+  --b-dark: #a7530d;
+  --c: #f59fbc;
+  --c-dark: #915e6f;
+}
